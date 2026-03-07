@@ -109,6 +109,16 @@ git status  # Automatically rewritten to rtk git status
 
 The hook transparently rewrites commands (e.g., `git status` -> `rtk git status`) before execution. Claude never sees the rewrite, it just gets compressed output.
 
+### Other Agents
+
+rtk also works with other coding agents via skills or plugins:
+
+- **[Codex CLI](codex/)** — Skill-based integration. Copy `SKILL.md` to `~/.codex/skills/rtk/`.
+- **[OpenCode](opencode/)** — Plugin-based integration. Run `./opencode/setup.sh` or copy the plugin manually.
+- **[Warp (Oz)](warp/)** — Skill-based integration. Copy `SKILL.md` to `~/.agents/skills/rtk/`.
+
+See each directory's README for detailed setup instructions.
+
 ## How It Works
 
 ```
@@ -262,9 +272,9 @@ test utils::test_format ... ok              test_overflow: panic at utils.rs:18
 ...
 ```
 
-## Auto-Rewrite Hook
+## Auto-Rewrite Hook (Claude Code)
 
-The most effective way to use rtk. The hook transparently intercepts Bash commands and rewrites them to rtk equivalents before execution.
+The most effective way to use rtk with Claude Code. The hook transparently intercepts Bash commands and rewrites them to rtk equivalents before execution.
 
 **Result**: 100% rtk adoption across all conversations and subagents, zero token overhead.
 
